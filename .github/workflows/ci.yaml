@@ -32,7 +32,7 @@ jobs:
         uses: actions/setup-dotnet@v6.1.0
         with:
           # renovate: datasource=dotnet depName=dotnet-sdk
-          dotnet-version: 11.0.100
+          dotnet-version: 11.0.101
 
       - name: Docker login
         if: github.event_name != 'pull_request'
@@ -50,7 +50,7 @@ jobs:
         uses: docker/setup-buildx-action@v4.4.1
 
       - name: Export runtime
-        uses: crazy-max/ghaction-github-runtime@v4.0.0
+        uses: crazy-max/ghaction-github-runtime@v4.1.0
 
       - name: Cake build
         run: dotnet tool restore && dotnet cake --verbosity=verbose --publish=true
